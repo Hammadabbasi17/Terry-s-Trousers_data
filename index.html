@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terry's Trousers: Profitability Optimization Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-primary: #3b82f6; /* Brilliant Blue */
+            --accent-vibrant: #f97316; /* Vibrant Orange */
+            --accent-success: #22c55e; /* Neon Green */
+            --text-main: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .custom-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #3b82f6, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Pure CSS Flowchart Elements */
+        .flow-step {
+            position: relative;
+            background: var(--card-bg);
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        .flow-connector {
+            width: 2px;
+            height: 24px;
+            background: var(--accent-primary);
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+<!-- 
+    PALETTE SELECTION: "Vibrant & Energetic" 
+    - Selected from "colour combinations" image inspiration.
+    - Deep Navy Background (#0F172A)
+    - Electric Blue Accents (#3B82F6)
+    - Vibrant Orange Accents (#F97316)
+    - Neon Green Success states (#22C55E)
+-->
+
+<!-- 
+    NARRATIVE PLAN & STRUCTURE:
+    1. Hero Section: The "Profit Leak" context. High-level KPIs (Total Rev vs Return Cost).
+    2. Section 1: The Culprit Breakdown. Visualizing return rates by category to identify the "Baggy Cargo" drain.
+    3. Section 2: Revenue vs. Retention. Showing how gross volume is deceptive when return costs are high.
+    4. Section 3: The 3 Strategic Levers. 
+       - Lever 1: Sizing impact simulation.
+       - Lever 2: Marketing shift visualization.
+       - Lever 3: Exchange-First logic flow.
+    5. Conclusion: The 90-Day Profit Forecast.
+-->
+
+<!-- 
+    VISUALIZATION CHOICES (NO SVG CONFIRMED):
+    1. Total Orders vs. Returns (Doughnut Chart): Inform - Show the proportion of orders lost to returns. Library: Chart.js.
+    2. Return Rate by Category (Bar Chart): Compare - Identify the highest leakage products. Library: Chart.js.
+    3. Cost of Returns (Horizontal Bar Chart): Compare - Visualizing the financial weight of return logistics. Library: Chart.js.
+    4. Reverse Logistics Flow (HTML/CSS): Organize - Showing the process change from refund to exchange. Method: Styled DIVs.
+    5. Profit Projection (Line Chart): Change - Forecasting growth after implementation. Library: Chart.js.
+-->
+
+<!-- 
+    SVG AND MERMAID JS STATUS:
+    - NO Mermaid JS used.
+    - NO SVG elements used. Icons and diagrams implemented via HTML/CSS/Unicode.
+-->
+
+<div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <header class="mb-12 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-4 gradient-text">Terry's Trousers</h1>
+        <h2 class="text-xl md:text-2xl font-light text-slate-400">Profitability Optimization Strategy</h2>
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-800 p-6 rounded-2xl custom-shadow border border-slate-700">
+                <p class="text-sm text-slate-400 uppercase font-bold tracking-widest">Gross Revenue</p>
+                <p class="text-3xl font-black text-white">$117,025</p>
+            </div>
+            <div class="bg-slate-800 p-6 rounded-2xl custom-shadow border border-orange-500/30">
+                <p class="text-sm text-orange-400 uppercase font-bold tracking-widest">Return Rate</p>
+                <p class="text-3xl font-black text-orange-500">30.3%</p>
+            </div>
+            <div class="bg-slate-800 p-6 rounded-2xl custom-shadow border border-blue-500/30">
+                <p class="text-sm text-blue-400 uppercase font-bold tracking-widest">Est. Return Costs</p>
+                <p class="text-3xl font-black text-blue-500">$4,172</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Context Section -->
+    <section class="mb-16">
+        <div class="bg-slate-800 p-8 rounded-3xl custom-shadow border border-slate-700">
+            <h3 class="text-2xl font-bold mb-4 text-white">The Analysis: Plugging the Leak</h3>
+            <p class="text-slate-300 leading-relaxed mb-8">
+                Your e-commerce performance is robust in volume, but profitability is being cannibalized by a systemic return issue. 
+                With nearly 1 in every 3 pairs of trousers being sent back, the logistics fees alone are bleeding thousands from your bottom line. 
+                The following breakdown identifies where the pressure points are and how we will pivot.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="chart-container">
+                    <canvas id="returnRateChart"></canvas>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-orange-500 mb-2">The Baggy Cargo Crisis</h4>
+                    <p class="text-slate-400 mb-4">
+                        While <strong>Baggy Cargos</strong> account for nearly 47% of your revenue, they carry a staggering 36% return rate. 
+                        Every return costs $15.00 in logistics, creating a "Double-Edged Sword" where your best seller is also your most expensive liability.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <span class="w-12 h-12 flex items-center justify-center rounded-full bg-orange-500/20 text-orange-500 text-xl font-bold">!</span>
+                            <span class="text-slate-200">36% Return Rate (Industry Avg: 20%)</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-12 h-12 flex items-center justify-center rounded-full bg-blue-500/20 text-blue-500 text-xl font-bold">↓</span>
+                            <span class="text-slate-200">$2,430 lost in direct cargo return fees</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Section -->
+    <section class="mb-16">
+        <h3 class="text-3xl font-black mb-8 text-center uppercase tracking-tighter">The 3-Step Strategic Pivot</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Change 1 -->
+            <div class="bg-slate-800 p-6 rounded-2xl border-t-4 border-orange-500 custom-shadow">
+                <h4 class="text-lg font-bold text-orange-500 mb-4">01. Solve Sizing</h4>
+                <p class="text-sm text-slate-400 mb-6">Implementing 3D fit tools to reduce Baggy Cargo returns to a target of 22%.</p>
+                <div class="chart-container !h-48 mb-4">
+                    <canvas id="sizingImpactChart"></canvas>
+                </div>
+                <p class="text-[10px] text-slate-500 italic">Projected: $11,340 recovered in gross sales.</p>
+            </div>
+
+            <!-- Change 2 -->
+            <div class="bg-slate-800 p-6 rounded-2xl border-t-4 border-blue-500 custom-shadow">
+                <h4 class="text-lg font-bold text-blue-500 mb-4">02. Shift Marketing</h4>
+                <p class="text-sm text-slate-400 mb-6">Moving 20% ad spend from Cargo to high-retention Classic Chinos and Corduroys.</p>
+                <div class="chart-container !h-48 mb-4">
+                    <canvas id="marketingShiftChart"></canvas>
+                </div>
+                <p class="text-[10px] text-slate-500 italic">Target: $9,137 increase in stable net revenue.</p>
+            </div>
+
+            <!-- Change 3 -->
+            <div class="bg-slate-800 p-6 rounded-2xl border-t-4 border-green-500 custom-shadow">
+                <h4 class="text-lg font-bold text-green-500 mb-4">03. Exchange-First</h4>
+                <p class="text-sm text-slate-400 mb-6">Incentivizing exchanges with store credit to preserve revenue at the source.</p>
+                
+                <!-- Pure CSS Diagram -->
+                <div class="flex flex-col gap-2 mt-4">
+                    <div class="flow-step p-2 text-xs rounded bg-slate-900 border-l-green-500">Return Request Initiated</div>
+                    <div class="flow-connector"></div>
+                    <div class="flow-step p-2 text-xs rounded bg-slate-900 border-l-green-500">Offer $10 Exchange Bonus</div>
+                    <div class="flow-connector"></div>
+                    <div class="flow-step p-2 text-xs rounded bg-slate-900 border-l-blue-500 font-bold">25% Revenue Retained</div>
+                </div>
+                <p class="text-[10px] text-slate-500 italic mt-4">Estimated: $8,850 in revenue preserved.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forecast Section -->
+    <section class="mb-16 bg-slate-800 rounded-3xl p-8 border border-slate-700 custom-shadow">
+        <h3 class="text-2xl font-bold mb-4 text-white">90-Day Implementation Outcome</h3>
+        <p class="text-slate-300 mb-8">
+            By focusing on <strong>Return Reduction</strong> rather than raw customer acquisition, we forecast a significant climb in net profitability. 
+            The visual below demonstrates the cumulative effect of reducing Cargo returns and converting 25% of all returns to exchanges.
+        </p>
+        <div class="chart-container !max-w-full !h-80 md:!h-96">
+            <canvas id="forecastChart"></canvas>
+        </div>
+    </section>
+
+    <footer class="text-center py-12 border-t border-slate-800">
+        <p class="text-slate-500 text-sm">© 2024 Terry's Trousers Business Advisory. Data-driven strategy for sustainable growth.</p>
+    </footer>
+</div>
+
+<script>
+    // Utility for Label Wrapping
+    const wrapLabels = (labels) => {
+        return labels.map(label => {
+            if (label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > 16) {
+                        lines.push(currentLine.trim());
+                        currentLine = word + ' ';
+                    } else {
+                        currentLine += word + ' ';
+                    }
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+            return label;
+        });
+    };
+
+    // Common Tooltip Config
+    const tooltipConfig = {
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            }
+        }
+    };
+
+    // 1. Return Rate Chart
+    const ctx1 = document.getElementById('returnRateChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'bar',
+        data: {
+            labels: wrapLabels(['Baggy Cargo', 'Wool Dress Trousers', 'Slim-Fit Denim', 'Classic Chinos', 'Corduroy Slacks']),
+            datasets: [{
+                label: 'Return Rate (%)',
+                data: [36, 30, 28, 20, 20],
+                backgroundColor: ['#f97316', '#3b82f6', '#3b82f6', '#3b82f6', '#3b82f6'],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { 
+                legend: { display: false },
+                tooltip: tooltipConfig
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: '#334155' }, ticks: { color: '#94a3b8' } },
+                x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+            }
+        }
+    });
+
+    // 2. Sizing Impact Chart (Before vs After)
+    const ctx2 = document.getElementById('sizingImpactChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'pie',
+        data: {
+            labels: wrapLabels(['Baseline Returns', 'Optimized Savings']),
+            datasets: [{
+                data: [36, 14],
+                backgroundColor: ['#1e293b', '#f97316'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { 
+                legend: { position: 'bottom', labels: { color: '#94a3b8', boxWidth: 10 } },
+                tooltip: tooltipConfig
+            }
+        }
+    });
+
+    // 3. Marketing Shift Chart
+    const ctx3 = document.getElementById('marketingShiftChart').getContext('2d');
+    new Chart(ctx3, {
+        type: 'bar',
+        data: {
+            labels: wrapLabels(['Current Share', 'Shift Target']),
+            datasets: [
+                { label: 'High Return Lines', data: [80, 60], backgroundColor: '#1e293b' },
+                { label: 'Low Return Lines', data: [20, 40], backgroundColor: '#3b82f6' }
+            ]
+        },
+        options: {
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            scales: { 
+                x: { stacked: true, display: false }, 
+                y: { stacked: true, ticks: { color: '#94a3b8' } } 
+            },
+            plugins: { 
+                legend: { display: false },
+                tooltip: tooltipConfig
+            }
+        }
+    });
+
+    // 4. Forecast Chart
+    const ctx4 = document.getElementById('forecastChart').getContext('2d');
+    new Chart(ctx4, {
+        type: 'line',
+        data: {
+            labels: ['Week 0', 'Week 2', 'Week 4', 'Week 6', 'Week 8', 'Week 10', 'Week 12'],
+            datasets: [{
+                label: 'Projected Net Profit Increment',
+                data: [0, 500, 1800, 3500, 6000, 9500, 14500],
+                borderColor: '#22c55e',
+                backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                fill: true,
+                tension: 0.4,
+                borderWidth: 4,
+                pointRadius: 6,
+                pointBackgroundColor: '#22c55e'
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { 
+                legend: { display: false },
+                tooltip: tooltipConfig
+            },
+            scales: {
+                y: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } },
+                x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+            }
+        }
+    });
+</script>
+</body>
+</html>
